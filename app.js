@@ -1,0 +1,14 @@
+import express from "express";
+import cookieParser from "cookie-parser";
+import error from "./middlewares/error.middleware";
+import userRoutes from "./routes/user.routes";
+import blogRoutes from "./routes/blog.routes";
+import authenticate from "./middlewares/auth.middleware";
+let app = express();
+app.use(cookieParser());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+app.use("/api/v1/users", userRoutes);
+app.use("/api/v1/blogs", authenticate, blogRoutes);
+app.use(error);
+export default app;
